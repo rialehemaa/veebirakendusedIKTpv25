@@ -116,6 +116,7 @@ nav ul li a:hover{ /*link fookuses - hiir on peal*/
 main{
     margin-top:20px;
     padding: 0 5%; /*sisu ei ole ääres kinni*/
+    overflow-x: clip; /*liikuv tekst ei tekita horisontaalset kerimisriba*/
 }
 
 /***************MEEDIA*******************/
@@ -178,16 +179,30 @@ main input[type=button]:hover{ /*hiir on peal*/
     background-color: var(--sinine-kesk);
     color: #ffffff;
 }
-/*tervitus ja päevapilt kastides*/
+/*nupud ühes reas*/
+#nupud{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+#nupud input[type=button]{
+    margin: 0 0 15px 0;
+}
+/*kastide paigutus: tervitus ja päevapilt kõrvuti, kasutusjuhend all täislaiuses*/
+#kastid{
+    display: grid;
+    grid-template-columns: 1fr 1fr; /*kaks võrdset veergu*/
+    gap: 20px;
+    align-items: stretch; /*kastid on ühe kõrgusega*/
+}
 /*tervitus ja päevapilt kastides*/
 section#osa1, section#osa2{
     box-sizing: border-box; /*kast ei lähe ekraanist välja*/
     padding: 15px 20px;
-    margin-bottom: 20px;
     border: 1px solid var(--sinine-joon);
     border-radius: 20px;
     background-color: #ffffff;
-}git add .
+}
 section#osa1 h2, section#osa2 h2{
     color: var(--sinine-tume);
     margin-top: 0;
@@ -208,8 +223,8 @@ h2{
 
 /***************SELGITUS*******************/
 section#selgitus{
-    width: 60%;                 /*laius*/
-    margin: 30px auto;          /*asukoht - keskel*/
+    grid-column: 1 / -1;        /*võtab mõlemad veerud - täislaius*/
+    margin-bottom: 30px;
     padding: 20px 30px;
     border: 2px solid var(--sinine-kesk);    /*raam*/
     border-radius: 20px;
@@ -221,6 +236,13 @@ section#selgitus h2{
     color: var(--sinine-tume);
     text-align: center;
     margin-top: 0;
+}
+
+/*kitsal ekraanil kastid üksteise all*/
+@media (max-width: 700px){
+    #kastid{
+        grid-template-columns: 1fr;
+    }
 }
 
 /***************TÖÖD - alammenüü*******************/

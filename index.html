@@ -77,45 +77,50 @@
 </nav>
 <!--sisu-->
 <main>
-  <!--jQuery nupud-->
-  <input type="button" value="--->" id="paremale"
-         onclick="$('#sisu, #osa1 h2, #osa2 h2').animate({left: '500px'}, 1000);
-           $(this).hide();
-           $('#vasakule').show();">
-  <input type="button" value="<---" id="vasakule" style="display:none"
-         onclick="$('#sisu, #osa1 h2, #osa2 h2').animate({left: '0px'}, 1000);
-         $(this).hide();
-         $('#paremale').show();">
-  <input type="button" value="Peida" id="peida">
-  <input type="button" value="Kuva" id="kuva">
+  <!--jQuery nupud ühes reas-->
+  <div id="nupud">
+    <input type="button" value="--->" id="paremale"
+           onclick="$('#sisu, #osa1 h2, #osa2 h2').animate({left: '200px'}, 1000);
+             $(this).hide();
+             $('#vasakule').show();">
+    <input type="button" value="<---" id="vasakule" style="display:none"
+           onclick="$('#sisu, #osa1 h2, #osa2 h2').animate({left: '0px'}, 1000);
+             $(this).hide();
+             $('#paremale').show();">
+    <input type="button" value="Peida" id="peida">
+    <input type="button" value="Kuva" id="kuva">
+  </div>
 
-  <section id="osa1">
-    <h2>Tere tulemast!</h2>
-    <div id="sisu">
-      <p>See on veebirakenduste tunnis
-        käsitsi kirjutatud leht!</p>
-      <p>Palun kasuta navigeerimismenüü, et leida info!</p>
-    </div>
-  </section>
+  <!--kastid: tervitus ja päevapilt kõrvuti, kasutusjuhend all-->
+  <div id="kastid">
+    <section id="osa1">
+      <h2>Tere tulemast!</h2>
+      <div id="sisu">
+        <p>See on veebirakenduste tunnis
+          käsitsi kirjutatud leht!</p>
+        <p>Palun kasuta navigeerimismenüü, et leida info!</p>
+      </div>
+    </section>
 
-  <section id="osa2">
-    <h2>Päevapilt</h2>
-    <div>Ise tehtud pilt
-      <img src="paike.png" alt="see on kollane päike" id="pilt">
-      <div id="vastus"></div>
-    </div>
-  </section>
+    <section id="osa2">
+      <h2>Päevapilt</h2>
+      <div>Ise tehtud pilt
+        <img src="paike.png" alt="see on kollane päike" id="pilt">
+        <div id="vastus"></div>
+      </div>
+    </section>
 
-  <!--kasutusjuhend-->
-  <section id="selgitus">
-    <h2>jQuery kasutusjuhend</h2>
-    <div>
-      *draggable* - vajuta hiirega päikesele või tekstile, hoia nuppu all ja liiguta. Päikese all näed tema asukohta (x ja y)<br>
-      *animate* - vajuta nuppu "---&gt;" ja tekst liigub paremale, nupp "&lt;---" toob selle tagasi<br>
-      *hide/show* - nupp "Peida" peidab tervitusteksti, nupp "Kuva" näitab selle uuesti<br>
-      * oma: fadeTo - vii hiir päikese peale ja pilt muutub poolläbipaistvaks, hiir ära viies on pilt jälle hele
-    </div>
-  </section>
+    <!--kasutusjuhend-->
+    <section id="selgitus">
+      <h2>jQuery kasutusjuhend</h2>
+      <div>
+        *draggable* - vajuta hiirega päikesele või tekstile, hoia nuppu all ja liiguta. Päikese all näed tema asukohta (x ja y)<br>
+        *animate* - vajuta nuppu "---&gt;" ja tekst liigub paremale, nupp "&lt;---" toob selle tagasi<br>
+        *hide/show* - nupp "Peida" peidab tervitusteksti, nupp "Kuva" näitab selle uuesti<br>
+        * oma: fadeTo - vii hiir päikese peale ja pilt muutub poolläbipaistvaks, hiir ära viies on pilt jälle hele
+      </div>
+    </section>
+  </div>
 
 </main>
 <!--jalus-->
